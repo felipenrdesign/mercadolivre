@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Guia de Afiliado Mercado Livre</title>
+<style>
+  :root {
+    --amarelo: #ffe600;
+    --azul: #3483fa;
+    --azul-escuro: #2968c8;
+    --verde: #00a650;
+    --vermelho: #f23d4f;
+    --cinza: #f5f5f5;
+    --texto: #333;
+    --borda: #e0e0e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--cinza);
+    color: var(--texto);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--amarelo);
+    padding: 20px 16px;
+    text-align: center;
+  }
+  header h1 { margin: 0; font-size: 1.5rem; }
+  header p { margin: 4px 0 0; }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: #fff; border-bottom: 1px solid var(--borda);
+    display: flex; overflow-x: auto; gap: 4px; padding: 8px;
+  }
+  nav button {
+    flex: 0 0 auto; border: none; background: var(--cinza);
+    padding: 8px 14px; border-radius: 20px; cursor: pointer; font-size: .95rem;
+  }
+  nav button.ativo { background: var(--azul); color: #fff; }
+  main { max-width: 820px; margin: 0 auto; padding: 16px; }
+  section { display: none; }
+  section.ativo { display: block; }
+  .card {
+    background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  }
+  .card h2 { margin-top: 0; font-size: 1.2rem; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .barra { background: var(--borda); border-radius: 10px; height: 18px; overflow: hidden; }
+  .barra > div { background: var(--verde); height: 100%; width: 0; transition: width .4s; }
+  .grande { font-size: 2rem; font-weight: bold; }
+  .muted { color: #777; font-size: .9rem; }
+  .tarefa {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px; border-bottom: 1px solid var(--borda);
+  }
+  .tarefa:last-child { border-bottom: none; }
+  .tarefa input { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; }
+  .tarefa.feita label { text-decoration: line-through; color: #999; }
+  label { cursor: pointer; }
+  input[type=text], input[type=number], input[type=date], input[type=url], select, textarea {
+    width: 100%; padding: 10px; border: 1px solid var(--borda); border-radius: 6px;
+    font-size: 1rem; font-family: inherit;
+  }
+  textarea { resize: vertical; }
+  .campo { margin-bottom: 10px; }
+  .campo > span { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 4px; }
+  .linha { display: flex; gap: 10px; }
+  .linha > * { flex: 1; }
+  .btn {
+    background: var(--azul); color: #fff; border: none; border-radius: 6px;
+    padding: 10px 16px; font-size: 1rem; cursor: pointer;
+  }
+  .btn:hover { background: var(--azul-escuro); }
+  .btn.verde { background: var(--verde); }
+  .btn.cinza { background: #888; }
+  .btn.vermelho { background: var(--vermelho); }
+  .btn.pequeno { padding: 6px 10px; font-size: .85rem; }
+  .preview {
+    background: #dcf8c6; border-radius: 8px; padding: 12px; white-space: pre-wrap;
+    font-family: inherit; margin: 10px 0; min-height: 60px;
+  }
+  .fila-item { border: 1px solid var(--borda); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+  .fila-item.postado { opacity: .5; }
+  .fila-item pre { white-space: pre-wrap; font-family: inherit; margin: 0 0 8px; font-size: .9rem; }
+  .botoes { display: flex; gap: 6px; flex-wrap: wrap; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { padding: 8px 6px; border-bottom: 1px solid var(--borda); text-align: left; }
+  .tag {
+    display: inline-block; background: var(--amarelo); border-radius: 4px;
+    padding: 2px 8px; font-size: .8rem; font-weight: 600;
+  }
+  .alerta { background: #fff4e5; border-left: 4px solid #ff9800; padding: 10px 12px; border-radius: 4px; }
+  .ok { background: #e6f7ee; border-left: 4px solid var(--verde); padding: 10px 12px; border-radius: 4px; }
+  ul, ol { padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #333; color: #fff; padding: 10px 20px; border-radius: 20px;
+    opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  .toast.mostrar { opacity: 1; }
+  @media (max-width: 520px) { .linha { flex-direction: column; gap: 0; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🛒 Meu Guia de Afiliado Mercado Livre</h1>
+  <p>Meta: <strong>R$ 2.000/mês</strong> com um grupo de ofertas no WhatsApp</p>
+</header>
+
+<nav id="menu">
+  <button data-aba="hoje" class="ativo">📅 Hoje</button>
+  <button data-aba="gerador">✍️ Criar posts</button>
+  <button data-aba="fila">📋 Fila do dia</button>
+  <button data-aba="resultados">📈 Resultados</button>
+  <button data-aba="plano">🗺️ Plano 30 dias</button>
+  <button data-aba="comecar">🚀 Como começar</button>
+  <button data-aba="regras">⚠️ Regras</button>
+</nav>
+
+<main>
+
+<!-- ================= HOJE ================= -->
+<section id="hoje" class="ativo">
+  <div class="card">
+    <div class="linha">
+      <div>
+        <div class="muted">Você está no</div>
+        <div class="grande" id="diaAtual">Dia 1</div>
+        <div id="faseAtual" class="tag">Fase 1</div>
+      </div>
+      <div>
+        <div class="muted">Tarefas de hoje</div>
+        <div class="grande" id="pctHoje">0%</div>
+        <div class="barra"><div id="barraHoje"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✅ Metas de hoje</h2>
+    <div id="listaTarefas"></div>
+  </div>
+
+  <div class="card">
+    <h2>⏰ Horários para postar</h2>
+    <p class="muted">Espalhe as ofertas ao longo do dia. São os horários em que as pessoas mais olham o celular.</p>
+    <ul>
+      <li><strong>07h–08h</strong>: café da manhã e caminho do trabalho</li>
+      <li><strong>12h–13h</strong>: almoço (horário mais forte)</li>
+      <li><strong>18h–19h</strong>: saída do trabalho</li>
+      <li><strong>21h–22h</strong>: no sofá, é quando o pessoal mais compra</li>
+    </ul>
+    <p class="muted">Dica: prepare todas as ofertas de uma vez de manhã (aba <em>Criar posts</em>) e só copie e cole nos horários.</p>
+  </div>
+
+  <div class="card">
+    <h3>⚙️ Data de início</h3>
+    <p class="muted">O dia do plano é contado a partir desta data.</p>
+    <div class="linha">
+      <input type="date" id="dataInicio">
+      <button class="btn cinza" id="salvarInicio">Salvar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GERADOR ================= -->
+<section id="gerador">
+  <div class="card">
+    <h2>✍️ Gerador de posts</h2>
+    <p class="muted">Preencha os dados do produto, clique em <strong>Adicionar à fila</strong> e repita. Depois é só copiar da fila e colar no grupo.</p>
+
+    <div class="campo">
+      <span>Nome do produto *</span>
+      <input type="text" id="gNome" placeholder="Ex.: Air Fryer Mondial 4L Preta">
+    </div>
+    <div class="linha">
+      <div class="campo">
+        <span>Preço antigo (R$)</span>
+        <input type="text" id="gAntigo" inputmode="decimal" placeholder="Ex.: 399,90">
+      </div>
+      <div class="campo">
+        <span>Preço atual (R$) *</span>
+        <input type="text" id="gAtual" inputmode="decimal" placeholder="Ex.: 279,90">
+      </div>
+    </div>
+    <div class="linha">
+      <div class="campo">
+        <span>Parcelamento (opcional)</span>
+        <input type="text" id="gParcela" placeholder="Ex.: 10x sem juros">
+      </div>
+      <div class="campo">
+        <span>Cupom (opcional)</span>
+        <input type="text" id="gCupom" placeholder="Ex.: CASA10">
+      </div>
+    </div>
+    <div class="campo">
+      <span>Seu link de afiliado *</span>
+      <input type="url" id="gLink" placeholder="Cole aqui o link gerado no Mercado Livre">
+    </div>
+    <div class="campo">
+      <label><input type="checkbox" id="gFrete" checked> 🚚 Frete grátis</label>
+      &nbsp;&nbsp;
+      <label><input type="checkbox" id="gFull"> ⚡ Chega amanhã (Full)</label>
+    </div>
+    <div class="campo">
+      <span>Estilo da mensagem</span>
+      <select id="gModelo">
+        <option value="auto">🔄 Variar automaticamente</option>
+        <option value="0">🔥 Oferta padrão</option>
+        <option value="1">😱 Preção</option>
+        <option value="2">💡 Achadinho</option>
+        <option value="3">⏰ Relâmpago</option>
+        <option value="4">⭐ Mais vendido</option>
+      </select>
+    </div>
+
+    <div class="muted">Prévia (como vai aparecer no WhatsApp):</div>
+    <div class="preview" id="gPreview">Preencha os campos acima…</div>
+
+    <div class="botoes">
+      <button class="btn verde" id="gAdicionar">➕ Adicionar à fila</button>
+      <button class="btn" id="gCopiar">📋 Copiar agora</button>
+      <button class="btn cinza" id="gLimpar">Limpar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔗 Como pegar o link de afiliado</h3>
+    <ol>
+      <li>Entre no Mercado Livre com a conta cadastrada no programa de afiliados.</li>
+      <li>Abra a página do produto.</li>
+      <li>No topo da página aparece a barra de afiliado. Clique em <strong>Compartilhar / Gerar link</strong>.</li>
+      <li>Copie o link e cole no campo acima.</li>
+    </ol>
+    <p class="muted">Sempre use o link gerado por essa barra. Se você copiar o link da barra de endereço do navegador, a venda não é contada para você.</p>
+  </div>
+</section>
+
+<!-- ================= FILA ================= -->
+<section id="fila">
+  <div class="card">
+    <h2>📋 Fila de posts</h2>
+    <p class="muted">Copie, cole no grupo e marque como postado. Cada post marcado conta para a sua meta do dia.</p>
+    <p><strong id="filaResumo">0 na fila · 0 postados hoje</strong></p>
+    <div id="filaLista"></div>
+    <div class="botoes" style="margin-top:10px">
+      <button class="btn cinza pequeno" id="filaLimparPostados">Remover os já postados</button>
+      <button class="btn vermelho pequeno" id="filaLimparTudo">Esvaziar fila</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTADOS ================= -->
+<section id="resultados">
+  <div class="card">
+    <h2>📈 Rumo aos R$ 2.000</h2>
+    <div class="linha">
+      <div>
+        <div class="muted">Ganho neste mês</div>
+        <div class="grande" id="rMes">R$ 0</div>
+      </div>
+      <div>
+        <div class="muted">Projeção para o mês</div>
+        <div class="grande" id="rProjecao">R$ 0</div>
+      </div>
+    </div>
+    <div class="barra" style="margin-top:10px"><div id="rBarra"></div></div>
+    <p class="muted" id="rTexto">Registre seus números todo dia à noite.</p>
+  </div>
+
+  <div class="card">
+    <h3>Registrar o dia</h3>
+    <p class="muted">Copie os números do painel de afiliados do Mercado Livre.</p>
+    <div class="linha">
+      <div class="campo"><span>Data</span><input type="date" id="rData"></div>
+      <div class="campo"><span>Membros no grupo</span><input type="number" id="rMembros" min="0"></div>
+    </div>
+    <div class="linha">
+      <div class="campo"><span>Cliques</span><input type="number" id="rCliques" min="0"></div>
+      <div class="campo"><span>Vendas</span><input type="number" id="rVendas" min="0"></div>
+      <div class="campo"><span>Ganhos (R$)</span><input type="text" id="rGanhos" inputmode="decimal"></div>
+    </div>
+    <button class="btn verde" id="rSalvar">Salvar dia</button>
+  </div>
+
+  <div class="card">
+    <h3>Histórico</h3>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Data</th><th>Membros</th><th>Cliques</th><th>Vendas</th><th>Ganhos</th><th></th></tr></thead>
+        <tbody id="rTabela"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧮 Quanto preciso?</h3>
+    <div class="linha">
+      <div class="campo"><span>Ganho médio por venda (R$)</span><input type="text" id="cMedia" value="8" inputmode="decimal"></div>
+      <div class="campo"><span>Meta mensal (R$)</span><input type="text" id="cMeta" value="2000" inputmode="decimal"></div>
+    </div>
+    <p id="cResultado" class="ok"></p>
+    <p class="muted">O ganho médio por venda aparece no seu painel depois das primeiras vendas. Ganho médio = total ganho ÷ número de vendas.</p>
+  </div>
+</section>
+
+<!-- ================= PLANO ================= -->
+<section id="plano">
+  <div class="card">
+    <h2>🗺️ Plano de 30 dias</h2>
+    <p>O caminho mais fácil para quem não é vendedor é um <strong>grupo de ofertas no WhatsApp</strong>. Você não aparece, não precisa convencer ninguém e não faz vídeo. Só compartilha promoções boas. Quem entra no grupo já quer comprar.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">Fase 1</span> Dias 1–7: Arrancada</h3>
+    <ul>
+      <li>Dia 1: criar e configurar o grupo (veja <em>Como começar</em>)</li>
+      <li><strong>10 ofertas por dia</strong></li>
+      <li><strong>Convidar 15 pessoas por dia</strong></li>
+      <li>1 oferta no seu Status do WhatsApp</li>
+      <li>Meta da fase: <strong>50 membros e a 1ª venda</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">Fase 2</span> Dias 8–21: Crescimento</h3>
+    <ul>
+      <li><strong>15 ofertas por dia</strong></li>
+      <li>Convidar 10 pessoas por dia e pedir que os membros indiquem amigos</li>
+      <li>2 ofertas no Status por dia</li>
+      <li>Divulgar o link do grupo em 1 rede social por dia (Instagram, Facebook, grupos de bairro que permitam)</li>
+      <li>Meta da fase: <strong>150 membros e 10 vendas</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">Fase 3</span> Dias 22–30: Ritmo</h3>
+    <ul>
+      <li><strong>20 ofertas por dia</strong></li>
+      <li>Repetir os tipos de produto que mais venderam (veja o painel)</li>
+      <li>3 ofertas no Status por dia</li>
+      <li>Criar um Canal no WhatsApp ou um grupo no Telegram como 2º canal</li>
+      <li>Meta da fase: <strong>250+ membros e 30 vendas no mês</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">Depois do dia 30</span> Escala</h3>
+    <ul>
+      <li>20 a 30 ofertas por dia</li>
+      <li>Quando o grupo passar de 800 membros, abra o grupo 2 (o limite do WhatsApp é 1.024)</li>
+      <li>Conta aproximada: cada 1.000 membros ativos costumam gerar algumas vendas por dia. Para R$ 2.000/mês, mire em <strong>3 a 5 grupos cheios</strong> ou em um bom Canal</li>
+    </ul>
+    <p class="alerta">Isso é uma estimativa. O que vale são os <strong>seus</strong> números. Use a aba Resultados para acompanhar.</p>
+  </div>
+</section>
+
+<!-- ================= COMEÇAR ================= -->
+<section id="comecar">
+  <div class="card">
+    <h2>🎯 Nicho escolhido: Achadinhos de Casa, Cozinha e Eletrônicos</h2>
+    <p>São as categorias que mais vendem no Mercado Livre: todo mundo precisa, os preços são variados e há promoções todos os dias. Monte a mistura do dia assim:</p>
+    <ul>
+      <li><strong>40% Casa e cozinha</strong>: air fryer, organizadores, potes, panelas, utensílios, itens de limpeza</li>
+      <li><strong>30% Eletrônicos e celular</strong>: fones bluetooth, carregadores, capinhas, smartwatch, caixinhas de som</li>
+      <li><strong>20% Beleza e cuidados</strong>: secador, chapinha, perfumes, cremes</li>
+      <li><strong>10% Variados</strong>: ferramentas, pet, brinquedos, fitness</li>
+    </ul>
+    <p class="muted">A comissão varia por categoria. Confira a tabela no seu painel de afiliado e dê preferência às que pagam mais.</p>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Onde achar boas ofertas (15 minutos por dia)</h3>
+    <ol>
+      <li><strong>Ofertas do dia</strong> e <strong>Ofertas relâmpago</strong>, no menu "Ofertas" do Mercado Livre</li>
+      <li><strong>Mais vendidos</strong>: pesquise "mais vendidos mercado livre" + a categoria</li>
+      <li>Página de <strong>Cupons</strong> do Mercado Livre</li>
+    </ol>
+    <h3>✔️ Só poste se a oferta passar neste filtro</h3>
+    <ul>
+      <li>Desconto de <strong>20% ou mais</strong></li>
+      <li>Avaliação <strong>4,5 estrelas ou mais</strong></li>
+      <li>Muitas vendas (+100 vendidos)</li>
+      <li>De preferência com frete grátis ou Full ⚡</li>
+      <li>Vendedor com reputação verde</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>📱 Configurar o grupo (Dia 1, cerca de 20 minutos)</h3>
+    <ol>
+      <li>WhatsApp → Novo grupo → nome: <strong>"Achadinhos & Ofertas 🔥"</strong> (ou outro nome que você preferir)</li>
+      <li>Coloque uma foto chamativa (fundo amarelo com o texto "OFERTAS")</li>
+      <li>Configurações do grupo → <strong>Enviar mensagens: somente admins</strong> (assim o grupo fica limpo)</li>
+      <li>Escreva a descrição:</li>
+    </ol>
+    <div class="preview" id="txtDescricao">🔥 Grupo de ofertas e achadinhos do Mercado Livre!
+✅ Só promoções verificadas
+✅ Casa, cozinha, eletrônicos e muito mais
+✅ Até 20 ofertas por dia
+🔕 Silencie o grupo se preferir e confira quando quiser
+⚠️ Os preços podem mudar a qualquer momento</div>
+    <button class="btn pequeno" data-copiar="txtDescricao">📋 Copiar descrição</button>
+  </div>
+
+  <div class="card">
+    <h3>💬 Mensagem para convidar pessoas</h3>
+    <p class="muted">Mande no privado para amigos, família e colegas. Use mensagem pessoal, não envio em massa.</p>
+    <div class="preview" id="txtConvite">Oi! Tudo bem? 😊
+Criei um grupo onde posto as melhores promoções do Mercado Livre todo dia: air fryer, fone, coisas pra casa, tudo com desconto de verdade.
+Só os admins mandam mensagem, então não vira bagunça.
+Se quiser entrar: [COLE AQUI O LINK DO GRUPO]</div>
+    <button class="btn pequeno" data-copiar="txtConvite">📋 Copiar convite</button>
+  </div>
+
+  <div class="card">
+    <h3>📣 Mensagem para os membros indicarem amigos</h3>
+    <p class="muted">Poste no grupo 1 vez por semana.</p>
+    <div class="preview" id="txtIndicacao">🙏 Tá gostando das ofertas?
+Ajuda o grupo a crescer! Manda esse link pra 1 amigo que adora uma promoção 👇
+[COLE AQUI O LINK DO GRUPO]
+Quanto mais gente, mais ofertas exclusivas eu consigo trazer! 🔥</div>
+    <button class="btn pequeno" data-copiar="txtIndicacao">📋 Copiar mensagem</button>
+  </div>
+</section>
+
+<!-- ================= REGRAS ================= -->
+<section id="regras">
+  <div class="card">
+    <h2>⚠️ Regras para não perder a conta</h2>
+    <ul>
+      <li>❌ <strong>Não compre pelo seu próprio link.</strong> A comissão é cancelada e a conta pode ser bloqueada.</li>
+      <li>❌ <strong>Não faça spam.</strong> Não poste links em grupos de outras pessoas sem permissão e não use envio em massa. O WhatsApp bane números por isso.</li>
+      <li>❌ <strong>Não invente desconto.</strong> Confira o preço antes de postar. Ofertas relâmpago acabam rápido.</li>
+      <li>❌ <strong>Não adicione pessoas no grupo sem pedir.</strong> Mande o convite e deixe a pessoa entrar se quiser.</li>
+      <li>✅ Leia os termos do Programa de Afiliados no seu painel.</li>
+      <li>✅ Coloque sempre "preço sujeito a alteração" (o gerador já coloca).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>💰 Sobre os ganhos</h3>
+    <ul>
+      <li>A comissão só é liberada depois que o comprador recebe o produto e passa o prazo de devolução. Por isso o valor demora alguns dias para cair.</li>
+      <li>Renda acima do limite de isenção precisa ser declarada no Imposto de Renda. Quando os ganhos ficarem regulares, avalie abrir um MEI.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <p class="muted">Seus dados (tarefas, fila e resultados) ficam salvos só neste navegador. Para não perder nada, use sempre o mesmo navegador e aparelho.</p>
+    <button class="btn vermelho pequeno" id="resetTudo">Apagar todos os dados do guia</button>
+  </div>
+</section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Utilidades ----------
+  const $ = (id) => document.getElementById(id);
+  const ler = (k, padrao) => {
+    try { const v = localStorage.getItem(k); return v === null ? padrao : JSON.parse(v); }
+    catch (e) { return padrao; }
+  };
+  const gravar = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  const hojeISO = () => {
+    const d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  };
+  const num = (s) => {
+    if (s === null || s === undefined) return NaN;
+    s = String(s).trim().replace(/[R$\s]/g, "");
+    if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+    return parseFloat(s);
+  };
+  const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const precoTxt = (n) => n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("mostrar");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("mostrar"), 1800);
+  }
+
+  async function copiar(texto) {
+    try {
+      await navigator.clipboard.writeText(texto);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = texto;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    toast("Copiado! Agora cole no WhatsApp 📲");
+  }
+
+  // ---------- Abas ----------
+  document.querySelectorAll("#menu button").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#menu button").forEach((x) => x.classList.remove("ativo"));
+      document.querySelectorAll("main section").forEach((x) => x.classList.remove("ativo"));
+      b.classList.add("ativo");
+      $(b.dataset.aba).classList.add("ativo");
+      window.scrollTo(0, 0);
+    });
+  });
+
+  document.querySelectorAll("[data-copiar]").forEach((b) => {
+    b.addEventListener("click", () => copiar($(b.dataset.copiar).textContent));
+  });
+
+  // ---------- Dia do plano ----------
+  if (!ler("inicio", null)) gravar("inicio", hojeISO());
+  $("dataInicio").value = ler("inicio", hojeISO());
+  $("salvarInicio").addEventListener("click", () => {
+    if (!$("dataInicio").value) return;
+    gravar("inicio", $("dataInicio").value);
+    renderHoje();
+    toast("Data de início salva");
+  });
+
+  function diaDoPlano() {
+    const ini = new Date(ler("inicio", hojeISO()) + "T00:00:00");
+    const hoje = new Date(hojeISO() + "T00:00:00");
+    return Math.max(1, Math.round((hoje - ini) / 86400000) + 1);
+  }
+
+  function fase(dia) {
+    if (dia <= 7) return { nome: "Fase 1 · Arrancada", posts: 10, convites: 15, status: 1 };
+    if (dia <= 21) return { nome: "Fase 2 · Crescimento", posts: 15, convites: 10, status: 2 };
+    if (dia <= 30) return { nome: "Fase 3 · Ritmo", posts: 20, convites: 10, status: 3 };
+    return { nome: "Escala", posts: 25, convites: 10, status: 3 };
+  }
+
+  function tarefasDoDia(dia) {
+    const f = fase(dia);
+    const t = [];
+    if (dia === 1) {
+      t.push({ id: "criar", txt: "Criar o grupo no WhatsApp e configurar nome, foto, descrição e 'só admins enviam' (aba Como começar)" });
+      t.push({ id: "linkteste", txt: "Gerar seu 1º link de afiliado e testar se abre o produto" });
+    }
+    t.push({ id: "buscar", txt: `Separar ${f.posts} ofertas boas (aba Como começar → filtro de ofertas)` });
+    t.push({ id: "posts", txt: `Postar ${f.posts} ofertas no grupo, espalhadas nos 4 horários`, auto: f.posts });
+    t.push({ id: "convites", txt: `Convidar ${f.convites} pessoas no privado (mensagem de convite pronta)` });
+    t.push({ id: "status", txt: `Postar ${f.status} oferta(s) no seu Status do WhatsApp` });
+    if (dia >= 8) t.push({ id: "rede", txt: "Divulgar o link do grupo em 1 rede social (Instagram, Facebook ou grupo que permita)" });
+    if (dia % 7 === 0) t.push({ id: "indica", txt: "Postar no grupo a mensagem pedindo indicação de amigos" });
+    if (dia >= 22) t.push({ id: "top", txt: "Ver no painel o que mais vendeu e postar 3 produtos parecidos" });
+    if (dia === 22) t.push({ id: "canal", txt: "Criar o Canal do WhatsApp ou o grupo do Telegram (2º canal)" });
+    t.push({ id: "registrar", txt: "À noite: registrar cliques, vendas e ganhos na aba Resultados" });
+    return t;
+  }
+
+  function postadosHoje() {
+    return ler("postados-" + hojeISO(), 0);
+  }
+
+  function renderHoje() {
+    const dia = diaDoPlano();
+    const f = fase(dia);
+    $("diaAtual").textContent = "Dia " + dia;
+    $("faseAtual").textContent = f.nome;
+
+    const chave = "chk-" + hojeISO();
+    const marcadas = ler(chave, {});
+    const lista = tarefasDoDia(dia);
+    const postados = postadosHoje();
+
+    $("listaTarefas").innerHTML = "";
+    let feitas = 0;
+    lista.forEach((t) => {
+      let feito = !!marcadas[t.id];
+      let extra = "";
+      if (t.auto) {
+        feito = feito || postados >= t.auto;
+        extra = ` <span class="muted">(${Math.min(postados, t.auto)}/${t.auto} marcados na fila)</span>`;
+      }
+      if (feito) feitas++;
+      const div = document.createElement("div");
+      div.className = "tarefa" + (feito ? " feita" : "");
+      div.innerHTML = `<input type="checkbox" id="t-${t.id}" ${feito ? "checked" : ""}>
+        <label for="t-${t.id}">${esc(t.txt)}${extra}</label>`;
+      div.querySelector("input").addEventListener("change", (e) => {
+        const m = ler(chave, {});
+        m[t.id] = e.target.checked;
+        gravar(chave, m);
+        renderHoje();
+      });
+      $("listaTarefas").appendChild(div);
+    });
+    const pct = Math.round((feitas / lista.length) * 100);
+    $("pctHoje").textContent = pct + "%";
+    $("barraHoje").style.width = pct + "%";
+    if (pct === 100 && !ler("parabens-" + hojeISO(), false)) {
+      gravar("parabens-" + hojeISO(), true);
+      toast("🎉 Dia completo! Amanhã tem mais.");
+    }
+  }
+
+  // ---------- Gerador ----------
+  let contadorModelo = ler("contadorModelo", 0);
+
+  function dadosForm() {
+    return {
+      nome: $("gNome").value.trim(),
+      antigo: num($("gAntigo").value),
+      atual: num($("gAtual").value),
+      parcela: $("gParcela").value.trim(),
+      cupom: $("gCupom").value.trim(),
+      link: $("gLink").value.trim(),
+      frete: $("gFrete").checked,
+      full: $("gFull").checked,
+    };
+  }
+
+  function montar(d, modelo) {
+    if (!d.nome || isNaN(d.atual)) return "";
+    const temDesc = !isNaN(d.antigo) && d.antigo > d.atual;
+    const desc = temDesc ? Math.round((1 - d.atual / d.antigo) * 100) : 0;
+    const de = temDesc ? `~De R$ ${precoTxt(d.antigo)}~\n` : "";
+    const off = temDesc ? ` (${desc}% OFF)` : "";
+    const linhas = [];
+    if (d.parcela) linhas.push(`💳 ${d.parcela}`);
+    if (d.frete) linhas.push("🚚 Frete grátis");
+    if (d.full) linhas.push("⚡ Chega rápido (Full)");
+    if (d.cupom) linhas.push(`🎟️ Use o cupom: *${d.cupom}*`);
+    const extras = linhas.length ? linhas.join("\n") + "\n" : "";
+    const link = d.link || "[COLE SEU LINK]";
+    const rodape = "\n_Preço sujeito a alteração_";
+
+    const modelos = [
+      `🔥 *${d.nome}*\n\n${de}✅ *Por R$ ${precoTxt(d.atual)}*${off}\n${extras}\n🛒 Compre aqui:\n${link}${rodape}`,
+      `😱 *PREÇÃO!*\n\n${d.nome}\n\n${de}💰 *R$ ${precoTxt(d.atual)}*${off}\n${extras}\n👉 ${link}${rodape}`,
+      `💡 *Achadinho do dia*\n\n${d.nome}\n\n${de}🏷️ *Só R$ ${precoTxt(d.atual)}*${off}\n${extras}\n🔗 ${link}${rodape}`,
+      `⏰ *CORRE QUE É POR TEMPO LIMITADO!*\n\n${d.nome}\n\n${de}⚡ *R$ ${precoTxt(d.atual)}*${off}\n${extras}\n🛒 ${link}${rodape}`,
+      `⭐ *Um dos mais vendidos!*\n\n${d.nome}\n\n${de}✅ *R$ ${precoTxt(d.atual)}*${off}\n${extras}\n👉 Garanta o seu: ${link}${rodape}`,
+    ];
+    return modelos[modelo % modelos.length];
+  }
+
+  function modeloAtual() {
+    const v = $("gModelo").value;
+    return v === "auto" ? contadorModelo : parseInt(v, 10);
+  }
+
+  function atualizarPreview() {
+    const txt = montar(dadosForm(), modeloAtual());
+    $("gPreview").textContent = txt || "Preencha pelo menos o nome e o preço atual…";
+  }
+
+  ["gNome", "gAntigo", "gAtual", "gParcela", "gCupom", "gLink", "gFrete", "gFull", "gModelo"].forEach((id) => {
+    $(id).addEventListener("input", atualizarPreview);
+    $(id).addEventListener("change", atualizarPreview);
+  });
+
+  function validar() {
+    const d = dadosForm();
+    if (!d.nome) { toast("Preencha o nome do produto"); return null; }
+    if (isNaN(d.atual)) { toast("Preencha o preço atual"); return null; }
+    if (!d.link) { toast("Cole o seu link de afiliado"); return null; }
+    if (!/^https?:\/\//i.test(d.link)) { toast("O link precisa começar com https://"); return null; }
+    return d;
+  }
+
+  function limparForm() {
+    ["gNome", "gAntigo", "gAtual", "gParcela", "gCupom", "gLink"].forEach((id) => ($(id).value = ""));
+    $("gFrete").checked = true;
+    $("gFull").checked = false;
+    atualizarPreview();
+    $("gNome").focus();
+  }
+
+  $("gAdicionar").addEventListener("click", () => {
+    const d = validar();
+    if (!d) return;
+    const txt = montar(d, modeloAtual());
+    const fila = ler("fila", []);
+    fila.push({ id: Date.now(), txt, postado: false, nome: d.nome });
+    gravar("fila", fila);
+    if ($("gModelo").value === "auto") { contadorModelo++; gravar("contadorModelo", contadorModelo); }
+    toast(`Adicionado! ${fila.filter((x) => !x.postado).length} na fila`);
+    limparForm();
+    renderFila();
+  });
+
+  $("gCopiar").addEventListener("click", () => {
+    const d = validar();
+    if (!d) return;
+    copiar(montar(d, modeloAtual()));
+  });
+
+  $("gLimpar").addEventListener("click", limparForm);
+
+  // ---------- Fila ----------
+  function renderFila() {
+    const fila = ler("fila", []);
+    const pend = fila.filter((x) => !x.postado).length;
+    $("filaResumo").textContent = `${pend} na fila · ${postadosHoje()} postados hoje`;
+    $("filaLista").innerHTML = fila.length ? "" : '<p class="muted">Fila vazia. Crie posts na aba ✍️ Criar posts.</p>';
+    fila.forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "fila-item" + (item.postado ? " postado" : "");
+      div.innerHTML = `<pre>${esc(item.txt)}</pre>
+        <div class="botoes">
+          <button class="btn pequeno" data-a="copiar">📋 Copiar</button>
+          ${item.postado ? "" : '<button class="btn verde pequeno" data-a="postado">✅ Postado</button>'}
+          <button class="btn cinza pequeno" data-a="remover">🗑️</button>
+        </div>`;
+      div.querySelector('[data-a="copiar"]').addEventListener("click", () => copiar(item.txt));
+      const bp = div.querySelector('[data-a="postado"]');
+      if (bp) bp.addEventListener("click", () => {
+        const f = ler("fila", []);
+        const it = f.find((x) => x.id === item.id);
+        if (it) it.postado = true;
+        gravar("fila", f);
+        gravar("postados-" + hojeISO(), postadosHoje() + 1);
+        renderFila();
+        renderHoje();
+        const meta = fase(diaDoPlano()).posts;
+        const p = postadosHoje();
+        toast(p >= meta ? `🎉 Meta de ${meta} posts batida!` : `${p}/${meta} posts hoje`);
+      });
+      div.querySelector('[data-a="remover"]').addEventListener("click", () => {
+        gravar("fila", ler("fila", []).filter((x) => x.id !== item.id));
+        renderFila();
+      });
+      $("filaLista").appendChild(div);
+    });
+  }
+
+  $("filaLimparPostados").addEventListener("click", () => {
+    gravar("fila", ler("fila", []).filter((x) => !x.postado));
+    renderFila();
+  });
+  $("filaLimparTudo").addEventListener("click", () => {
+    if (confirm("Apagar todos os posts da fila?")) { gravar("fila", []); renderFila(); }
+  });
+
+  // ---------- Resultados ----------
+  $("rData").value = hojeISO();
+
+  function renderResultados() {
+    const reg = ler("resultados", {});
+    const datas = Object.keys(reg).sort().reverse();
+    const mes = hojeISO().slice(0, 7);
+    let totalMes = 0;
+    let diasMes = 0;
+    $("rTabela").innerHTML = datas.length ? "" : '<tr><td colspan="6" class="muted">Nenhum dia registrado ainda.</td></tr>';
+    datas.forEach((dt) => {
+      const r = reg[dt];
+      if (dt.startsWith(mes)) { totalMes += r.ganhos || 0; diasMes++; }
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${dt.split("-").reverse().join("/")}</td><td>${r.membros ?? "-"}</td>
+        <td>${r.cliques ?? "-"}</td><td>${r.vendas ?? "-"}</td><td>${brl(r.ganhos || 0)}</td>
+        <td><button class="btn cinza pequeno">🗑️</button></td>`;
+      tr.querySelector("button").addEventListener("click", () => {
+        const g = ler("resultados", {});
+        delete g[dt];
+        gravar("resultados", g);
+        renderResultados();
+      });
+      $("rTabela").appendChild(tr);
+    });
+
+    const diaMes = new Date().getDate();
+    const diasNoMes = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate();
+    const projecao = diasMes ? (totalMes / diaMes) * diasNoMes : 0;
+    $("rMes").textContent = brl(totalMes);
+    $("rProjecao").textContent = brl(projecao);
+    $("rBarra").style.width = Math.min(100, (totalMes / 2000) * 100) + "%";
+    $("rTexto").textContent = totalMes >= 2000
+      ? "🎉 Meta de R$ 2.000 batida neste mês!"
+      : `Faltam ${brl(2000 - totalMes)} para a meta deste mês.`;
+  }
+
+  $("rSalvar").addEventListener("click", () => {
+    const dt = $("rData").value;
+    if (!dt) { toast("Escolha a data"); return; }
+    const reg = ler("resultados", {});
+    const intOuNull = (v) => (v === "" ? null : parseInt(v, 10));
+    const g = num($("rGanhos").value);
+    reg[dt] = {
+      membros: intOuNull($("rMembros").value),
+      cliques: intOuNull($("rCliques").value),
+      vendas: intOuNull($("rVendas").value),
+      ganhos: isNaN(g) ? 0 : g,
+    };
+    gravar("resultados", reg);
+    ["rMembros", "rCliques", "rVendas", "rGanhos"].forEach((id) => ($(id).value = ""));
+    renderResultados();
+    toast("Dia registrado 📈");
+  });
+
+  function calc() {
+    const media = num($("cMedia").value);
+    const meta = num($("cMeta").value);
+    if (!(media > 0) || !(meta > 0)) { $("cResultado").textContent = "Preencha os dois valores."; return; }
+    const vendasMes = Math.ceil(meta / media);
+    $("cResultado").innerHTML = `Você precisa de <strong>${vendasMes} vendas por mês</strong>, cerca de <strong>${Math.ceil(vendasMes / 30)} vendas por dia</strong>.`;
+  }
+  $("cMedia").addEventListener("input", calc);
+  $("cMeta").addEventListener("input", calc);
+
+  // ---------- Reset ----------
+  $("resetTudo").addEventListener("click", () => {
+    if (confirm("Isso apaga tarefas, fila e resultados deste guia. Continuar?")) {
+      localStorage.clear();
+      location.reload();
+    }
+  });
+
+  // ---------- Início ----------
+  renderHoje();
+  atualizarPreview();
+  renderFila();
+  renderResultados();
+  calc();
+})();
+</script>
+</body>
+</html>
